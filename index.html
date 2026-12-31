@@ -903,6 +903,15 @@
       requestAnimationFrame(animatePetals);
     }
     animatePetals();
+    if (!document.getElementById('bg-audio')) {
+  const a = document.createElement('audio');
+  a.id = 'bg-audio';
+  a.src = 'love.mp3';
+  a.loop = true;
+  a.preload = 'auto';
+  document.body.appendChild(a);
+}
+
   </script>
 </body>
 </html>
