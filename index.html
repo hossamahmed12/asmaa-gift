@@ -939,11 +939,7 @@
       if (audio) {
         audio.play().catch(() => {});
       }
-    }     else {
-      err.textContent = ' اكتبي الباسورد صح مهو الاهتمام مبطلبش 😒 ';
-      input.value = '';
-      input.focus();
-    }
+    }     
 
   btn.addEventListener('click', unlock);
   input.addEventListener('keydown', (e) => {
