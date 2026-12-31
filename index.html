@@ -903,23 +903,18 @@
       requestAnimationFrame(animatePetals);
     }
     animatePetals();
-    const bgAudio = document.getElementById('bg-audio') || (() => {
-  const a = document.createElement('audio');
-  a.id = 'bg-audio';
-  a.src = 'love.mp3';
-  a.loop = true;
-  a.preload = 'auto';
-  document.body.appendChild(a);
-  return a;
-})();
-
-document.addEventListener('click', (e) => {
-  const btn = e.target.closest('button, [role="button"], .play-btn, #play-btn');
-  if (!btn) return;
-  if (bgAudio.paused) {
-    bgAudio.play().catch(() => {});
+    window.addEventListener('pointerdown', () => {
+  let el = document.getElementById('bg-audio') || window.asmaaAudio;
+  if (!el) {
+    el = new Audio('love.mp3');
+    el.id = 'bg-audio';
+    el.loop = true;
+    window.asmaaAudio = el;
   }
-}, true);
+  if (el.paused) {
+    el.play().catch(() => {});
+  }
+}, { once: true });
   </script>
 </body>
 </html>
